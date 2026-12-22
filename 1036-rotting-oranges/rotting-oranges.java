@@ -1,52 +1,57 @@
+
 class Solution {
     public int orangesRotting(int[][] grid) {
-        int rows = grid.length;
-        int cols = grid[0].length;
-        
-        Deque<int[]> queue = new ArrayDeque<>();
-        int freshCount = 0;
 
-     
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < cols; c++) {
-                if (grid[r][c] == 2) {
-                    queue.offer(new int[]{r, c});
-                } else if (grid[r][c] == 1) {
-                    freshCount++;
-                }
+        int m = grid.length;
+        int n = grid[0].length;
+
+        Queue<int[]> q = new LinkedList<>();
+        int fresh = 0;
+
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+
+                if (grid[i][j] == 2)
+                    q.add(new int[]{i, j});
+
+                if (grid[i][j] == 1)
+                    fresh++;
             }
         }
 
-        
-        if (freshCount == 0) {
-            return 0;
-        }
+        int time = 0;
 
-        int minutes = 0;
-        int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        int[] dr = {-1, 1, 0, 0};
+        int[] dc = {0, 0, -1, 1};
 
+        while (!q.isEmpty() && fresh > 0) {
 
-        while (!queue.isEmpty() && freshCount > 0) {
-            minutes++;
-            int size = queue.size();
+            int size = q.size();
 
             for (int i = 0; i < size; i++) {
-                int[] current = queue.poll();
 
-                for (int[] dir : directions) {
-                    int nextRow = current[0] + dir[0];
-                    int nextCol = current[1] + dir[1];
-                    if (nextRow >= 0 && nextRow < rows && 
-                        nextCol >= 0 && nextCol < cols && 
-                        grid[nextRow][nextCol] == 1) {
-                        
-                        grid[nextRow][nextCol] = 2; 
-                        freshCount--;
-                        queue.offer(new int[]{nextRow, nextCol});
+                int[] curr = q.poll();
+
+                for (int d = 0; d < 4; d++) {
+
+                    int r = curr[0] + dr[d];
+                    int c = curr[1] + dc[d];
+
+                    if (r >= 0 && r < m &&
+                        c >= 0 && c < n &&
+                        grid[r][c] == 1) {
+
+                        grid[r][c] = 2;
+                        fresh--;
+
+                        q.add(new int[]{r, c});
                     }
                 }
             }
+
+            time++;
         }
-        return freshCount == 0 ? minutes : -1;
+
+        return fresh == 0 ? time : -1;
     }
 }
