@@ -1,6 +1,3 @@
-import java.util.ArrayDeque;
-import java.util.Deque;
-
 class Solution {
     public int orangesRotting(int[][] grid) {
         int rows = grid.length;
@@ -9,7 +6,7 @@ class Solution {
         Deque<int[]> queue = new ArrayDeque<>();
         int freshCount = 0;
 
-        // 1. Add all initially rotten oranges to the queue and count fresh ones
+     
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 if (grid[r][c] == 2) {
